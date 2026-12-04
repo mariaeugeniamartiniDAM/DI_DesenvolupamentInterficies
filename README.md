@@ -5,7 +5,7 @@ junto con un formulario de prueba.
 
 ## Contenido
 
-- `RelojDigital/`: proyecto Maven con el componente.
+- `ProyectoRelojDigital/`: proyecto Maven con el componente.
   - `Reloj.RelojDigitalBean`: componente que hereda de `JLabel`.
   - `Reloj.AlarmaEvent`: evento que hereda de `EventObject`.
   - `Reloj.AlarmaListener`: interfaz para recibir la alarma.
