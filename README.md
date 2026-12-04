@@ -8,3 +8,4 @@ Cada tasca es pujarà a una branca *(branch)* independent per facilitar-ne la id
 
 ### Organització de les branques
 1. Task01 — Branca amb la primer tasca,  Lloguer de Videojocs
+2. Task02 - Branca amb la segona tasca, Rellotge Digital i Alarma
