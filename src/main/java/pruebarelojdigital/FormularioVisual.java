@@ -2,7 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package martini.mariaeugenia.pruebarelojdigital;
+package pruebarelojdigital;
+
+import Reloj.AlarmaEvent;
+import Reloj.AlarmaListener;
+import java.time.LocalTime;
+import javax.swing.JOptionPane;
+import javax.swing.SpinnerNumberModel;
+import javax.swing.event.ChangeListener;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -17,7 +26,56 @@ public class FormularioVisual extends javax.swing.JFrame {
      */
     public FormularioVisual() {
         initComponents();
+         // Valores iniciales de los spinners (hora 0-23, minuto 0-59)
+        LocalTime ahora = LocalTime.now();
+        jSpinnerHora.setModel(new SpinnerNumberModel(ahora.getHour(), 0, 23, 1));
+        jSpinnerMinuto.setModel(new SpinnerNumberModel((ahora.getMinute() + 1) % 60, 0, 59, 1));
+
+        // Conectar el checkbox de formato con la propiedad del reloj
+        jCheckBoxFormato12Horas.addActionListener(e ->
+                relojDigitalBean1.setFormato12Horas(jCheckBoxFormato12Horas.isSelected()));
+
+        // Cada cambio en hora/minuto/mensaje/activar actualiza la alarma del reloj
+        ChangeListener aplicar = e -> aplicarAlarma();
+        jSpinnerHora.addChangeListener(aplicar);
+        jSpinnerMinuto.addChangeListener(aplicar);
+
+        jTextFieldMensajeAlarma.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                aplicarAlarma();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                aplicarAlarma();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                aplicarAlarma();
+            }
+        });
+
+        // Capturar el evento de la alarma y mostrar el mensaje
+        relojDigitalBean1.addAlarmaListener(new AlarmaListener() {
+            @Override
+            public void capturarAlarma(AlarmaEvent ev) {
+                JOptionPane.showMessageDialog(FormularioVisual.this,
+                        ev.getMensaje(),
+                        "Alarma del reloj",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+        });
     }
+    
+    private void aplicarAlarma() {
+        relojDigitalBean1.setHoraAlarma((Integer) jSpinnerHora.getValue());
+        relojDigitalBean1.setMinutoAlarma((Integer) jSpinnerMinuto.getValue());
+        relojDigitalBean1.setMensajeAlarma(jTextFieldMensajeAlarma.getText());
+        relojDigitalBean1.setAlarmaActiva(jCheckBoxActivarAlarma.isSelected());
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
