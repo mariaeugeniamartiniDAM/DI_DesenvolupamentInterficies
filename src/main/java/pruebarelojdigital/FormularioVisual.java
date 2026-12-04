@@ -21,11 +21,10 @@ public class FormularioVisual extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FormularioVisual.class.getName());
 
-    /**
-     * Creates new form FormularioVisual
-     */
+    
     public FormularioVisual() {
         initComponents();
+        
          // Valores iniciales de los spinners (hora 0-23, minuto 0-59)
         LocalTime ahora = LocalTime.now();
         jSpinnerHora.setModel(new SpinnerNumberModel(ahora.getHour(), 0, 23, 1));
@@ -35,7 +34,7 @@ public class FormularioVisual extends javax.swing.JFrame {
         jCheckBoxFormato12Horas.addActionListener(e ->
                 relojDigitalBean1.setFormato12Horas(jCheckBoxFormato12Horas.isSelected()));
 
-        // Cada cambio en hora/minuto/mensaje/activar actualiza la alarma del reloj
+        // Cada cambio  actualiza la alarma del reloj
         ChangeListener aplicar = e -> aplicarAlarma();
         jSpinnerHora.addChangeListener(aplicar);
         jSpinnerMinuto.addChangeListener(aplicar);
@@ -95,7 +94,7 @@ public class FormularioVisual extends javax.swing.JFrame {
         jLabelMensajeAlarma = new javax.swing.JLabel();
         jTextFieldMensajeAlarma = new javax.swing.JTextField();
         jCheckBoxActivarAlarma = new javax.swing.JCheckBox();
-        jButton1 = new javax.swing.JButton();
+        jButtonProbarAlarma = new javax.swing.JButton();
         relojDigitalBean1 = new Reloj.RelojDigitalBean();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -125,10 +124,10 @@ public class FormularioVisual extends javax.swing.JFrame {
             }
         });
 
-        jButton1.setText("Probar alarma ahora");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        jButtonProbarAlarma.setText("Probar alarma ahora");
+        jButtonProbarAlarma.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                jButtonProbarAlarmaActionPerformed(evt);
             }
         });
 
@@ -160,7 +159,7 @@ public class FormularioVisual extends javax.swing.JFrame {
                     .addGroup(jPanelConfiguracionLayout.createSequentialGroup()
                         .addComponent(jCheckBoxActivarAlarma)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jButtonProbarAlarma, javax.swing.GroupLayout.PREFERRED_SIZE, 173, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(72, 72, 72))))
         );
         jPanelConfiguracionLayout.setVerticalGroup(
@@ -181,7 +180,7 @@ public class FormularioVisual extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
                 .addGroup(jPanelConfiguracionLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jCheckBoxActivarAlarma)
-                    .addComponent(jButton1))
+                    .addComponent(jButtonProbarAlarma))
                 .addGap(18, 18, 18))
         );
 
@@ -192,14 +191,13 @@ public class FormularioVisual extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jPanelConfiguracion, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(48, 48, 48)
-                        .addComponent(relojDigitalBean1, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(jPanelConfiguracion, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(relojDigitalBean1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -215,44 +213,38 @@ public class FormularioVisual extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jTextFieldMensajeAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldMensajeAlarmaActionPerformed
-        // TODO add your handling code here:
+        aplicarAlarma();
     }//GEN-LAST:event_jTextFieldMensajeAlarmaActionPerformed
 
     private void jCheckBoxActivarAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCheckBoxActivarAlarmaActionPerformed
-        // TODO add your handling code here:
+        aplicarAlarma();
     }//GEN-LAST:event_jCheckBoxActivarAlarmaActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void jButtonProbarAlarmaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonProbarAlarmaActionPerformed
+        // Desactiva primero para poder rearmar la alarma aunque sea el mismo minuto
+        jCheckBoxActivarAlarma.setSelected(false);
+        relojDigitalBean1.setAlarmaActiva(false);
+
+        LocalTime t = LocalTime.now();
+        jSpinnerHora.setValue(t.getHour());
+        jSpinnerMinuto.setValue(t.getMinute());
+
+        jCheckBoxActivarAlarma.setSelected(true);
+        aplicarAlarma();
+    }//GEN-LAST:event_jButtonProbarAlarmaActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        com.formdev.flatlaf.FlatLightLaf.setup();
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FormularioVisual().setVisible(true));
+
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButtonProbarAlarma;
     private javax.swing.JCheckBox jCheckBoxActivarAlarma;
     private javax.swing.JCheckBox jCheckBoxFormato12Horas;
     private javax.swing.JLabel jLabelHora;
